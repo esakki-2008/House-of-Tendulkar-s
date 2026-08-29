@@ -168,12 +168,32 @@
     </section>
 
     <!-- ============================================================
+         QUICK FACTS STRIP
+    ============================================================ -->
+    <section class="strip" aria-label="Restaurant highlights">
+      <div class="container strip__inner">
+        <div class="strip__item reveal">
+          <span class="strip__label">Cuisine</span>
+          <span class="strip__value">Maharashtrian · Malvani · Coastal</span>
+        </div>
+        <div class="strip__item reveal" style="--d:.08s">
+          <span class="strip__label">Services</span>
+          <span class="strip__value">Dine-in · Drive-through · Delivery</span>
+        </div>
+        <div class="strip__item reveal" style="--d:.16s">
+          <span class="strip__label">Find us</span>
+          <span class="strip__value">Gharda Circle · Dombivli East</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
          ABOUT
     ============================================================ -->
     <section class="section about" id="about">
       <div class="container about__grid">
         <div class="about__media reveal">
-          <div class="frame frame--gold">
+          <div class="frame frame--gold about__main">
             <img data-img="main" src="assets/img/main.jpg" alt="House of Tendulkar's restaurant interior"
               loading="lazy" width="1200" height="812" />
           </div>
@@ -377,8 +397,10 @@
       <div class="container">
         <div class="reviews__score reveal">
           <span class="reviews__number">4.6</span>
-          <span class="stars stars--gold" aria-hidden="true">★★★★★</span>
-          <span class="reviews__count">1,264 Google Reviews</span>
+          <span class="reviews__meta">
+            <span class="stars stars--gold" aria-hidden="true">★★★★★</span>
+            <span class="reviews__count">1,264 Google Reviews</span>
+          </span>
         </div>
         <div class="section-head">
           <h2 class="section-title section-title--cream reveal" style="--d:.08s">Loved by our <em>guests</em></h2>

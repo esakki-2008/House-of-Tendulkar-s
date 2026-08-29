@@ -10,17 +10,21 @@ export function initGallery() {
   const filters = document.getElementById("galleryFilters");
   if (!grid || typeof HOT === "undefined") return;
 
-  /* ---------- grid ---------- */
+  /* ---------- grid (editorial mosaic) ---------- */
   grid.innerHTML = HOT.gallery
     .map(
       (item, i) => `
-      <button class="gallery__item gallery__item--${item.ratio}" data-cat="${item.cat}" data-index="${i}"
+      <button class="gallery__item gallery__item--${item.key}" data-cat="${item.cat}" data-index="${i}"
         aria-label="Open image: ${item.caption}">
         <img src="${HOT.images[item.key]}" alt="${item.alt}" loading="lazy" />
         <span class="gallery__cap">${item.caption}</span>
       </button>`
     )
-    .join("");
+    .join("") +
+    `<a href="#reserve" class="gallery__book" aria-label="Book a table at House of Tendulkar's">
+      <span class="gallery__book-label">Your table awaits</span>
+      <span class="gallery__book-cta">Book a Table →</span>
+    </a>`;
 
   /* ---------- filters ---------- */
   filters?.addEventListener("click", (e) => {
@@ -31,6 +35,7 @@ export function initGallery() {
       c.setAttribute("aria-pressed", String(c === chip));
     });
     const f = chip.dataset.filter;
+    grid.classList.toggle("is-filtered", f !== "all");
     grid.querySelectorAll(".gallery__item").forEach((item) => {
       item.style.display = f === "all" || item.dataset.cat === f ? "" : "none";
     });
