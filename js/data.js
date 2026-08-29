@@ -48,12 +48,12 @@ const HOT = {
   images: {
     /* Real photographs — when the original files are restored, the
        originals keep these exact names and nothing below changes. */
-    logo: "assets/img/logo.jpg", // official brand logo (images(1).jpeg)
-    hero: "assets/img/hero-seafood-spread.webp", // seafood spread (hero photograph)
-    main: "assets/img/main.jpg", // interior — wooden architecture
-    main1: "assets/img/main1.jpg", // interior — ambience / loft
-    exterior: "assets/img/exterior-signboard.png", // illuminated signboard
-    thali: "assets/img/signature-thali.png", // signature thali photograph
+    logo: "assets/img/logo.jpg?v=2", // official brand logo (images(1).jpeg)
+    hero: "assets/img/hero-seafood-spread.webp?v=2", // seafood spread (hero photograph)
+    main: "assets/img/main.jpg?v=2", // interior — wooden architecture
+    main1: "assets/img/main1.jpg?v=2", // interior — ambience / loft
+    exterior: "assets/img/exterior-signboard.png?v=2", // illuminated signboard
+    thali: "assets/img/signature-thali.png?v=2", // signature thali photograph
   },
 
   /* ---------- ABOUT HIGHLIGHTS ---------- */
