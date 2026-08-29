@@ -31,32 +31,33 @@ scripts/swap-images.sh   one-command restore of the real photographs
 scripts/make-placeholders.sh  regenerate temporary branded placeholders
 ```
 
-## ⚠️ Image status — TEMPORARY PLACEHOLDERS
+## Images — REAL photographs installed ✓
 
-The six uploaded restaurant photographs did **not** reach the build sandbox,
-so `assets/img/` currently contains **clearly-labelled branded placeholders**
-at the exact aspect ratios of the real photos. No stock, AI-generated or
-internet images are used anywhere.
+All six photographs live in `assets/img/`, web-optimized
+(hero ≤1920px, interiors ≤1600px, quality ~82). Originals remain on the
+repository's `main` branch.
 
-To drop in the real photographs (no code changes needed):
+| Photograph | Site asset | Used in |
+|---|---|---|
+| `house-of-tendulkar-s-…webp` | `assets/img/hero-seafood-spread.webp` | Hero, Signature, Gallery |
+| `main.jpg` | `assets/img/main.jpg` | About (interior), Gallery |
+| `main1.jpg` | `assets/img/main1.jpg` | Experience (ambience), Gallery |
+| `images (1).jpeg` — official logo | `assets/img/logo.jpg` | Navbar, Footer, Gallery |
+| `images (2).jpeg` — illuminated exterior | `assets/img/exterior-signboard.png` | Location, Gallery |
+| `images.jpeg` — signature thali | `assets/img/signature-thali.png` | About accent, Signature, Gallery |
+
+The favicon (`assets/icons/`) is derived directly from the official logo's
+crab emblem.
+
+If photographs ever need to be re-placed from a folder of originals:
 
 ```bash
-bash scripts/swap-images.sh /path/to/folder-with-uploads --optimize
+bash scripts/swap-images.sh /path/to/folder --optimize
 ```
 
-Recognised filenames:
-
-| Uploaded file | Site asset |
-|---|---|
-| `house-of-tendulkar-s-dombivli-east-thane-sea-food-restaurants-1kojew1e6i(1).webp` | `assets/img/hero-seafood-spread.webp` (hero) |
-| `main.jpg` | `assets/img/main.jpg` (about / interior) |
-| `main1.jpg` | `assets/img/main1.jpg` (experience / ambience) |
-| `images(1).jpeg` | `assets/img/logo.jpg` (official logo — navbar, footer, gallery) |
-| `Screenshot 2026-08-29 161240(1).png` | `assets/img/exterior-signboard.png` (location) |
-| `Screenshot 2026-08-29 161226(1).png` | `assets/img/signature-thali.png` (featured food) |
-
-After swapping, also consider deriving the favicon from the real logo
-(currently a neutral monogram stand-in).
+`scripts/make-placeholders.sh` regenerates temporary branded placeholders
+but refuses to run while `assets/img/.real-images` exists (use `FORCE=1`
+to override deliberately).
 
 ## Editing content
 

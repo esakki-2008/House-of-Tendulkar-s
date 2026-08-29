@@ -1,8 +1,17 @@
 #!/usr/bin/env bash
 # Generates TEMPORARY branded placeholder images at the exact asset paths.
-# These get replaced 1:1 by the real uploaded photographs (same filenames).
+#
+# GUARD: the REAL photographs are now installed in assets/img/.
+# Running this script would overwrite them with placeholders.
+# Only run it deliberately:  FORCE=1 bash scripts/make-placeholders.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+
+if [[ "${FORCE:-}" != "1" && -f assets/img/.real-images ]]; then
+  echo "REFUSING to run: real photographs are installed in assets/img/."
+  echo "Deliberately overwrite with placeholders using: FORCE=1 bash scripts/make-placeholders.sh"
+  exit 1
+fi
 
 GOLD="#C9A15A"
 CREAM="#F4E9D7"
