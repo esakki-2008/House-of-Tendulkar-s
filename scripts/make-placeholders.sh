@@ -38,7 +38,26 @@ mk() { # $1=file $2=WxH $3=ROLE $4=sub $5=filename
 
 mk assets/img/main.jpg                   1200x812 "RESTAURANT INTERIOR"  "About · Dining Experience"                       "main.jpg"
 mk assets/img/main1.jpg                  900x1350 "RESTAURANT AMBIENCE"  "Experience · Gallery"                            "main1.jpg"
-mk assets/img/logo.jpg                   1200x676 "OFFICIAL BRAND LOGO"  "Navbar · Footer · Branding"                      "images(1).jpeg"
+
+# Logo placeholder — minimal emblem, designed to read cleanly at navbar size.
+# (The real official logo replaces this file via scripts/swap-images.sh.)
+convert -size 1200x676 gradient:'#2E1A10-#160D07' \
+  \( -size 1200x676 radial-gradient:"rgba(198,106,50,0.14)-rgba(0,0,0,0)" \) \
+  -compose over -composite \
+  -fill none -stroke "$GOLD" -strokewidth 2 \
+    -draw "rectangle 26,26 1174,650" \
+  -fill none -stroke 'rgba(201,161,90,0.35)' -strokewidth 1 \
+    -draw "rectangle 40,40 1160,636" \
+  -fill none -stroke "$GOLD" -strokewidth 6 \
+    -draw "circle 600,268 600,118" \
+  -fill "$CREAM" -font DejaVu-Serif-Bold -pointsize 120 -gravity center \
+    -annotate +0-72 "H ◆ T" \
+  -gravity south -fill "$GOLD" -font DejaVu-Serif -pointsize 40 \
+    -annotate +0+118 "$(spread "HOUSE OF TENDULKAR'S")" \
+  -gravity south -fill 'rgba(244,233,215,0.78)' -font DejaVu-Sans -pointsize 24 \
+    -annotate +0+74 "$(spread "SEAFOOD RESTAURANT")" \
+  -quality 88 assets/img/logo.jpg
+echo "made assets/img/logo.jpg (1200x676)"
 mk assets/img/hero-seafood-spread.webp  1568x1032 "SEAFOOD SPREAD"       "Hero · Signature Flavours · Gallery"             "house-of-tendulkar-s…webp"
 mk assets/img/exterior-signboard.png      880x880 "RESTAURANT EXTERIOR"  "Visit Us · Location · Gallery"                   "Screenshot …161240(1).png"
 mk assets/img/signature-thali.png         730x1100 "SIGNATURE THALI"      "Featured Food · Menu · Gallery"                  "Screenshot …161226(1).png"
